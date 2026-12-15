@@ -35,5 +35,3 @@ xcuserdata/
 *.log
 *.tmp
 
-# openspec
-!openspec/specs/*

@@ -9,10 +9,16 @@ jobs:
   build-and-test:
     if: github.event.action != 'edited' || github.event.changes.base != null
     name: Build & Test (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
-        os: [macos-latest, ubuntu-latest]
+        include:
+          - os: macos-latest
+            runner: macos-latest
+          # 24.04: the Swift 6.0 toolchain needs libxml2.so.2, which newer Ubuntu images dropped.
+          # The job keeps its name, which branch protection requires.
+          - os: ubuntu-latest
+            runner: ubuntu-24.04
 
     steps:
     - name: Checkout
